@@ -48,7 +48,7 @@ You need to generate [GitHub Personal Accesses token](https://github.com/setting
 
 - Generation Link: <https://github.com/settings/tokens/new?scopes=repo>
 
-This tool is a wrapper of `github-label-sync`.
+The label sync behavior is based on `github-label-sync`.
 
 - [Financial-Times/github-label-sync: Synchronise your GitHub labels with as few destructive operations as possible](https://github.com/Financial-Times/github-label-sync "Financial-Times/github-label-sync: Synchronise your GitHub labels with as few destructive operations as possible")
 
