@@ -136,6 +136,15 @@
     ]
   },
   {
+    "name": "Type: Performance",
+    "color": "006b75",
+    "description": "A code change that improves performance",
+    "aliases": [
+      "performance",
+      "perf"
+    ]
+  },
+  {
     "name": "Type: Testing",
     "color": "257759",
     "description": "Adding missing tests or correcting existing tests",
