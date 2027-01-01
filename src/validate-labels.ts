@@ -1,7 +1,7 @@
 import type { LabelInfo } from "./label-diff.js";
 
 // GitHub rejects a label name that has only native emoji
-const ONLY_EMOJI = /^(?:\p{RGI_Emoji}|\p{Emoji_Presentation}|\p{Extended_Pictographic}|\s)+$/v;
+const ONLY_EMOJI = /^(?:[#*0-9]\uFE0F?\u20E3|\p{Extended_Pictographic}|\p{Regional_Indicator}|\p{Emoji_Modifier}|[\u200D\uFE0F\u{E0020}-\u{E007F}]|\s)+$/u;
 // GitHub rejects a description that has 4-byte Unicode characters
 const FOUR_BYTE_UNICODE = /[\u{10000}-\u{10FFFF}]/u;
 const COLOR = /^[a-f0-9]{6}$/i;

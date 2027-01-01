@@ -46,7 +46,8 @@ export const parseGitHubRepository = (remoteUrl: string): string | undefined => 
  */
 const getRepositoryInfo = async () => {
     try {
-        const { stdout } = await promisify(execFile)("git", ["config", "--get", "remote.origin.url"]);
+        // --local: a global remote.origin.url must not select another repository
+        const { stdout } = await promisify(execFile)("git", ["config", "--local", "--get", "remote.origin.url"]);
         return parseGitHubRepository(stdout);
     } catch (error) {
         throw new Error("Couldn't find origin url", { cause: error });
