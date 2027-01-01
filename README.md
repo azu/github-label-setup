@@ -85,6 +85,7 @@ These are opinionated labels.
 - ![#0e8a16](https://placehold.co/15x15/0e8a16/0e8a16.png) Type: Documentation - Documentation only changes
 - ![#1d76db](https://placehold.co/15x15/1d76db/1d76db.png) Type: Feature - New Feature
 - ![#fbca04](https://placehold.co/15x15/fbca04/fbca04.png) Type: Refactoring - A code change that neither fixes a bug nor adds a feature
+- ![#006b75](https://placehold.co/15x15/006b75/006b75.png) Type: Performance - A code change that improves performance
 - ![#257759](https://placehold.co/15x15/257759/257759.png) Type: Testing - Adding missing tests or correcting existing tests
 - ![#abd406](https://placehold.co/15x15/abd406/abd406.png) Type: Maintenance - Repository Maintenance
 - ![#ffd412](https://placehold.co/15x15/ffd412/ffd412.png) Type: CI - Changes to CI configuration files and scripts
