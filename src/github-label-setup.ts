@@ -1,10 +1,11 @@
-import assert from "assert";
-import githubLabelSync, { LabelInfo } from "github-label-sync";
-import getRemoteOriginUrl from "git-remote-origin-url";
-
+import assert from "node:assert";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import url from "node:url";
 import path from "node:path";
-import { createRequire } from "module";
+import { createRequire } from "node:module";
+import { syncLabels } from "./sync-labels.js";
+
 const require = createRequire(import.meta.url);
 const __filename__ = url.fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename__);
@@ -43,10 +44,13 @@ export const parseGitHubRepository = (remoteUrl: string): string | undefined => 
 /**
  * @returns {Promise.<string|undefined>} "owner/repo"
  */
-const getRepositoryInfo = () => {
-    return getRemoteOriginUrl().then(url => {
-        return parseGitHubRepository(url);
-    });
+const getRepositoryInfo = async () => {
+    try {
+        const { stdout } = await promisify(execFile)("git", ["config", "--get", "remote.origin.url"]);
+        return parseGitHubRepository(stdout);
+    } catch (error) {
+        throw new Error("Couldn't find origin url", { cause: error });
+    }
 };
 
 /**
@@ -76,17 +80,16 @@ export async function setupLabels({
     if (!labelFilePath) {
         throw new Error(`Not found label file: ${labels}`);
     }
-    const labelJSON: LabelInfo[] = require(labelFilePath);
+    const labelJSON: unknown = require(labelFilePath);
     const accessToken = token ?? process.env.GITHUB_TOKEN ?? process.env.GITHUB_ACCESS_TOKEN;
     if (!accessToken) {
         throw new Error("GitHub Access Token is not defined");
     }
-    return githubLabelSync({
+    return syncLabels({
         accessToken: accessToken,
         repo: repoPath,
         labels: labelJSON,
         dryRun,
-        allowAddedLabels,
-        log: console,
+        allowAddedLabels
     });
 }
